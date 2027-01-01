@@ -4,7 +4,7 @@ This file is the project's development policy. Skills own their procedures and a
 
 *This template becomes `agent-docs/DEVELOPMENT.md`; its links resolve from there. Fill each section with explicit project choices. A project that wants no lifecycle replaces the Lifecycle section with the block at the end and keeps the rest. Confirm every choice before adopting it; copying an example does not adopt it.*
 
-*Keep Git choices in [GIT.md](GIT.md) and Linear bindings in [LINEAR.md](LINEAR.md). Resolve conflicts with [project write restrictions](../CLAUDE.md#rules) rather than repeating or weakening them. Delete the editing instructions and examples when filled. The finished guide is usually 500-900 words; policy complexity, not a word quota, decides.*
+*Keep Git choices in [GIT.md](GIT.md) and Linear bindings in [LINEAR.md](LINEAR.md). Resolve conflicts with [project write restrictions](../AGENTS.md#rules) rather than repeating or weakening them. Delete the editing instructions and examples when filled. The finished guide is usually 500-900 words; policy complexity, not a word quota, decides.*
 
 ## Requirement ownership
 
@@ -126,7 +126,7 @@ Example: An issue closes when its acceptance criteria are verified and any requi
 *Point to the guides this policy defers to. Keep only pointers here.*
 
 ```
-Example: Follow [project write restrictions](../CLAUDE.md#rules) and [Linear write permission](LINEAR.md#write-permission). Before Git or PR work, read [Git conventions](GIT.md).
+Example: Follow [project write restrictions](../AGENTS.md#rules) and [Linear write permission](LINEAR.md#write-permission). Before Git or PR work, read [Git conventions](GIT.md).
 ```
 
 ## Option: no lifecycle

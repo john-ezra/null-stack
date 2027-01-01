@@ -8,7 +8,8 @@ A collection of agent skills and authoring templates. Use a skill on its own, or
 | --- | --- |
 | [skills/](skills/) | Standalone capabilities, with a root `SKILL.md` and supporting documents under each skill's `resources/` directory |
 | [templates/PROJECT-STARTER.md](templates/PROJECT-STARTER.md) | Layout and assembly guide for an adaptable private workspace with the project's code as a Git submodule; maps templates to their destinations |
-| [templates/CLAUDE.md](templates/CLAUDE.md) | Project overview template with section instructions, examples, decision rules, the guide table, conventions, and how-to-use steps; becomes the project's `CLAUDE.md`, with `AGENTS.md` as a symlink to it |
+| [templates/AGENTS.md](templates/AGENTS.md) | Project overview, decision rules, conventions, and pointers to the guides. Becomes the project's root `AGENTS.md` |
+| [templates/CLAUDE.md](templates/CLAUDE.md) | One-line import for Claude Code. Copy it beside `AGENTS.md` |
 | [templates/PROJECT-OUTLINE.md](templates/PROJECT-OUTLINE.md) | Template for the project's purpose, audience, capabilities, requirements, architecture and tech stack, and what is out of scope; becomes `agent-docs/PROJECT-OUTLINE.md` |
 | [templates/DEVELOPMENT.md](templates/DEVELOPMENT.md) | Development policy template covering requirement ownership, what is worth fixing, verification, kept tests, review, and the project's lifecycle, with a no-lifecycle option; becomes `agent-docs/DEVELOPMENT.md` |
 | [templates/GIT.md](templates/GIT.md) | Template for repositories, branching, worktrees, commits, pull requests and merges, and branch cleanup; becomes `agent-docs/GIT.md` |
@@ -56,9 +57,11 @@ Use [Project Starter](templates/PROJECT-STARTER.md) for the suggested workspace 
 
 Follow the annotated templates to choose and write your project's guidance. For an existing project, reconcile its current instructions rather than overwrite them. Preserve the toolkit's [license notice](#license) without replacing either repository's license.
 
-### Author a project CLAUDE.md
+### Write your project's AGENTS.md
 
-Start with [templates/CLAUDE.md](templates/CLAUDE.md) and follow its "How to use this template" steps for the overview and companion guides. The templates stay flat, with authoring instructions beside the content they explain. Each names its destination; finished-project links resolve from that destination, while source links in the adoption steps lead to neighbouring templates.
+Follow the [instructions in templates/AGENTS.md](templates/AGENTS.md#how-to-use-this-template) to write the overview and assemble the guides. Edit and link to `AGENTS.md`. Claude Code can skip that file when it finds a `CLAUDE.local.md`, so the companion `CLAUDE.md` imports it explicitly with `@AGENTS.md`.
+
+The templates sit in one directory, with authoring notes beside the content they explain. Each template names its destination. Links in the finished project resolve from there, while links in the adoption steps lead to neighbouring templates.
 
 Keep authoring notes and unused examples out of the finished project. Retain the research guide's rules as project guidance, adapting them only where the project differs. Ordinary work with these guides needs no network access, toolkit checkout, installed skills, or host-specific resolver.
 
