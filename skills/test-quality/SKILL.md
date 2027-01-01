@@ -4,86 +4,43 @@ description: Pick, write, review, and prune tests so the suite guards what calle
 disable-model-invocation: false
 ---
 
-Use this skill when asked whether something needs a test, to write or review tests, add a regression test for a bug, judge a suite, or work test-first.
+Each kept test names the promise it guards and the one mistake it would catch, and stays green through any change that keeps that promise. Where a production seam, port, or adapter belongs is `software-design`'s decision, never a side effect of wanting a test.
 
-Each test names the promise it guards and the one mistake it would catch, and stays green through any internal rewrite that keeps that promise. Where a production seam, port, or adapter belongs is `software-design`'s decision, never a side effect of wanting a test.
+## Checks and kept tests
 
-## Mode
+A test does one of two jobs. A check shows that a change works while it is being built. It may be a test, a script, or a run of the program, as many as the proof needs, and it is held to one standard: it fails when the change is wrong. A kept test pins a behavior against later changes, and it is the only kind committed. A check becomes a kept test only by passing the bar below, and then the rules under [A kept test](#a-kept-test) shape it. Remove every other check before the commit, and report what was run in words enough to run it again.
 
-Pick one before step 1; the request decides it.
+The bar is that the mistake the test catches is one someone would meet in ordinary use and, if shipped, would be quiet or costly.
 
-- **Judging.** A review of existing tests, a verdict on a suite, or the question whether something needs a test. Steps 1 to 5 are the checks, and every test in scope is held to each step's done line. Run the suite to see what is red and green, and change nothing: no test edits, no source edits, no deletions, no mistake planted in the code under test. Step 7's sensitivity proof becomes a prediction, the mistake the test would survive and why, and a test that fails a check becomes a finding naming the step it failed. Deliver the report; edits wait for a request.
-- **Writing.** Adding, changing, or pruning tests, a regression test for a defect, or test-first work, all at the user's request. All seven steps, with edits subject to the deletion gate.
+- **Quiet.** The result looks right and is false, so people go on trusting it: a total a cent off, a due date a day late, a record missing from a list too long or too changing to know by heart.
+- **Costly.** By the time anyone sees it, something is gone that a fix cannot bring back: input dropped, stored data migrated wrongly, a message never sent, a secret exposed.
+
+A mistake that is plain to see and that a fix puts right gets no kept test, however seldom anyone uses that part: a label's wording, a layout, the order of a short list, a control that visibly does nothing. Neither does a mistake that only a contrived setup reaches, however costly: timing nobody could hit twice, a file edited by hand, an input no user sends. Where one mistake shows both a false value and a wrong look, the kept test asserts the value. A request to add tests asks for this judgment: when nothing passes the bar, say so with the checks that proved the code, and keep a test only if the user still wants one. Where the project's guidance sets its own bar for kept tests, that bar decides instead.
+
+## Reviewing without changing
+
+Asked to review tests, judge a suite, or say whether something needs a test, change nothing: no test edits, no source edits, no deletions, no mistake planted in the code under test. Run the suite where what is red and green bears on the judgment. Hold each test to the bar and the rules below, and report each failure as a finding. Where a rule calls for proof by planting a mistake, give the prediction instead: the mistake the test would survive and the assertion that lets it. Edits wait for a request.
 
 ## Deletion gate
 
-Delete an existing test only when the user requested pruning within its scope or approved that identified candidate for removal. A request to add or change tests does not authorize removing other existing tests. Without that authority, leave removal candidates in place and report them with their reasons as deferred; they do not prevent completion of the requested work. Proposed tests may be discarded and tests added during this task may be removed without this gate. Judging mode remains read-only.
+Delete an existing test only when the user asked for pruning within its scope, approved that candidate for removal, or wrote standing consent that covers it into their global guidance or the project's. A request to add or change tests does not cover removing others. Without that authority, report removal candidates with their reasons and leave them in place; they do not hold up the requested work. When the requested change turns a candidate red, read why first, because a behavior changed by accident is a mistake to fix. Otherwise, without authority to remove it, make the smallest edit that turns it green and report it as a candidate. Checks, proposed tests, and tests added during this task are yours to remove.
 
-## 1. Establish what is promised
+## A kept test
 
-Read the interface docs or spec, the task or defect report, the nearby implementation, and the existing tests; use the project's domain terms and take its recorded architectural decisions as fixed. For every candidate test write what a caller can rely on, the one concrete mistake it exists to catch ("the cap check uses `<` instead of `<=`"), and the observation that tells the two apart. Discard proposed tests that cannot name a distinct promise and a believable mistake; flag existing tests that fail this check for the deletion gate. If the promise is unclear because the API's shape is unchosen, stop: the product question goes through `shape`, `intent`, and `spec`, the interface question through `software-design`, before any testable behavior is invented.
+- **Name the promise and the mistake.** Say what a caller can rely on and the spec, issue, documentation, or existing test that establishes it, the one concrete mistake the test exists to catch ("the cap check uses `<` instead of `<=`"), and the observation that tells the two apart. Drop a proposed test that cannot name a distinct promise and a believable mistake, or whose mistake misses the bar. When the promise is unclear because the interface's shape is unchosen, stop before inventing behavior to test: the product question goes to the user, through `shape` when it needs talking through, and the interface question to `software-design`.
+- **Start where the work started.** For a defect, the reported failure is the first candidate. For a feature or interface change, the candidates cover the changed public behavior, never the steps of the implementation. Then look where a caller could notice a believable mistake: limits, precedence between competing rules, ordering, state transitions, the errors callers must handle, and commitments to older callers or formats. No two kept tests guard the same risk.
+- **Leave out what no caller relies on.** Private helpers, structural wiring, incidental defaults, and construction that echoes its own arguments get no test unless the thing is itself an external commitment. An unexecuted line in a coverage report is no argument for any particular test, though an enforced threshold is still met.
+- **Observe through the caller's interface.** Call the subject through the narrowest stable interface a real client uses that still exercises the whole promise, and observe only what the contract documents: the return value, the error, or a promised external effect such as a persisted row, an emitted message, or an outgoing request. An effect the code happens to produce is not a promise. A promise visible only through private state, a deep import, or a seam that does not exist is a design question for `software-design`, never answered with a test-only hook, an injected dependency, or an adapter added for the test.
+- **Take the expected value from somewhere else.** Set up the least data under which the named mistake and the correct behavior give different answers, and take the expected side from a source other than the code under test. Confirm any library or runtime behavior the test rests on before relying on it. Assert one precise outcome, and name the test for the behavior it protects.
+- **Keep it green through harmless change.** Name the changes that would turn the test red, such as a refactor, a copy edit, or a new field. If one of them keeps the promise, tighten the test until none does, or do not keep it.
+- **Keep collaborators as real as stays deterministic.** A double supplies an input from outside or captures an effect the contract promises to the outside. It never proves that internal methods called each other, and never restates the logic under test.
+- **Prove the test can fail.** Run the changed test and the relevant suite. For a test written after its implementation and not watched failing on the mistake it names, or one whose sensitivity you doubt, put that mistake into the source, watch the test fail, restore the source, and watch it pass. A test that stays green under its own mistake is not kept, and an existing one goes through the deletion gate.
+- **Test-first orders the work, it does not choose the design.** When asked to work test-first, settle the interface before the first test, watch the test fail for the expected reason, then implement until it passes, and finish the structure while it is in hand.
 
-Done when every proposed test carries its three-part rationale and every existing test in scope either carries that rationale or is flagged with the reason it fails.
+When a focused failing test would cost disproportionate harness work, fragile doubles, state that exists only in production, or an assertion less faithful than the failure the user saw, say so before touching source and prove the change with the strongest check available instead.
 
-## 2. Choose the risk set
-
-Start where the work started: for a defect the reported failure is the first test; for a feature or interface change the first tests cover the changed public behavior, never the steps of the implementation plan. Then walk the decision points a caller could notice, asking which carry a believable mistake: limits, precedence between competing rules, ordering, state transitions, the errors callers must handle, and commitments to older callers or formats. Read [ASSERTIONS.md](resources/ASSERTIONS.md) here; it holds the input shape each needs, and every assertion written or reviewed is judged against it.
-
-Then identify pruning candidates: private helpers, structural wiring, incidental defaults, and construction that echoes its own arguments, unless the thing is itself an external commitment; anything whose only argument is an unexecuted line in a coverage report (meet an enforced threshold, still treat it as no evidence for any particular test); anything an existing test of equal strength already protects. Exclude proposed cases on these grounds; route existing tests through the deletion gate.
-
-Done when deleting any selected case would leave a distinct risk unprotected, no two selected cases guard the same one, and existing tests in scope but outside that selection are identified as pruning candidates rather than silently removed.
-
-## 3. Choose the observation point
-
-Call the subject through the narrowest stable interface a real client uses that still exercises the whole promise, and observe only what the contract documents: the return value, the error, or a promised external effect such as a persisted row, an emitted message, or an outgoing request. An effect the code happens to produce is not a promise. Read [DOUBLES.md](resources/DOUBLES.md) whenever the behavior crosses I/O or touches a collaborator you could control.
-
-A promise visible only through private state, a deep import, or a seam that does not exist is a design question. Do not answer it with a test-only hook, an injected dependency, or an adapter added for the test; route it to `software-design` and its [DEEPENING.md](../software-design/resources/DEEPENING.md), which decides whether the seam becomes a port or stays internal and what a test may supply there, before any seam a test would use.
-
-Done when the test observes the full promise through the caller's interface, with no reach into internals and no production structure that exists for the test.
-
-## 4. Build the case
-
-Set up the least data under which the named mistake and the correct behavior give different answers, take the expected value from somewhere other than the code under test, and confirm any library or runtime semantics the test rests on in the documentation, the library's code, or a few executed lines before relying on them. Assert one precise outcome a caller could depend on, in the shapes [ASSERTIONS.md](resources/ASSERTIONS.md) requires, and name the test for the behavior it protects.
-
-Done when an internal refactor that preserves the contract would leave the test green and the named mistake would turn it red.
-
-## 5. Choose controlled collaborators
-
-Whenever the behavior crosses I/O or an outside dependency, take the highest rung of the ladder in [DOUBLES.md](resources/DOUBLES.md) that stays controlled and deterministic. A double supplies inputs from outside or captures an effect the contract promises to the outside, never proof that internal methods called each other, and never a restatement of the logic under test.
-
-Done when every dependency the behavior crosses has a rung and every relevant production path runs deterministically.
-
-## 6. Work test-first when asked
-
-Settle the production interface and structure before the first test, through `software-design` where structure is in question; writing the test first orders the work, it does not choose the architecture. Write the behavior test, run it, confirm it fails for the expected reason, implement until it passes, and finish the design while it is in hand; a passing assertion does not license leaving structure for later.
-
-Done when you have watched the test fail and then pass and the implementation is structurally settled.
-
-## 7. Prove sensitivity and prune
-
-Run the changed test and the relevant suite. For any test written after its implementation, and any whose sensitivity you doubt, put the named mistake into the source, watch the test fail, restore the source, and watch it pass. A test that stays green under its own mistake fails the sensitivity check. In judging mode the proof is not run; state the mistake the test is predicted to survive and the assertion that lets it.
-
-Do not force a focused failing test when it would cost disproportionate harness work, fragile doubles, state that exists only in production, disruption of unrelated fixtures, or an assertion less faithful than the failure the user saw. Say so before touching source, name the closest runnable reproduction or regression check instead, and still run the strongest available behavioral proof.
-
-Tests that survive their mistake, duplicate stronger coverage, or protect no observable promise are removal candidates. Remove authorized candidates through the deletion gate and report the rest as deferred. Keep fixtures and parameter tables only where they make the protected behavior easier to read. In judging mode each failure is a finding, not a deletion.
-
-Done when every changed test passes and has shown it catches its named mistake, and every existing test in scope has a disposition: kept with a distinct protected risk, removed through the deletion gate, or deferred with the reason for removal recorded.
+Read [ASSERTIONS.md](resources/ASSERTIONS.md) when writing or judging assertions or case tables; it holds the shape each kind needs. Read [DOUBLES.md](resources/DOUBLES.md) when the behavior crosses I/O or a collaborator you could control.
 
 ## Report
 
-For a testing decision, review, or plan, in order:
-
-1. **Behavior and risk map.** Per test selected for retention: the caller-visible promise, the named mistake, and the observation that separates them. Existing tests left in place pending deletion approval belong in the pruning report, with the check they failed.
-2. **Test design.** The entry point, the chosen data, where the expected value came from, and any grouped assertions or parameter tables with the one contract they share.
-3. **Collaborator strategy.** Each collaborator's rung, which permitted condition justified any stand-in for an external system, and the contractual external effect behind any asserted interaction.
-4. **Evidence.** Whether a pre-change failure was observed, how sensitivity was proven or, in judging mode, the mistake each test is predicted to survive, the focused and suite commands run, and their actual results.
-5. **Exclusions and pruning.** Cases omitted, tests removed, and existing removal candidates deferred, each with its reason: duplicate, structural, metric-only, or weak signal. For existing tests removed, name the pruning request or candidate approval that authorized deletion.
-6. **Design routing.** Any seam or interface question that arose, as a `software-design` decision made or still owed, never one the tests settled.
-
-Cite the spec, issue, docs, and existing tests establishing each contract by path or identifier; cite an external source only where it confirmed library or runtime behavior.
-
-## Routing
-
-- **Sequencing beyond the tests.** `plan`.
-- **Adversarial review of a formed approach.** `shakedown`, on request.
-- **Prose.** Test names and review text fall under `natural-english`.
+For tests added or changed, say what each guards and why its mistake passes the bar, which checks were run and thrown away, and how each test was shown to fail. For a review, give the findings and the mistake each faulted test is predicted to survive. Either way, give the commands run with their actual results, and each existing test removed or left as a candidate, with its reason and, for a removal, what authorized it.

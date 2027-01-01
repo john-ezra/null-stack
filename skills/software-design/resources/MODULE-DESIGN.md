@@ -44,5 +44,3 @@ Put the seam where knowledge changes hands: one side owns a decision, the other 
 ## Over-deepening brake
 
 Merging can go too far. When a caller of one operation must learn concepts that belong only to another operation, the module absorbed two pieces of knowledge whose callers do not overlap. Split when each half's callers can then ignore the other half and no complexity reappears at the call sites; run the deletion test on the proposed split before making it. Depth is per unit of interface, so a module that doubles its behavior and doubles its interface is no deeper than before, only bigger.
-
-A design question about a module is answered only when four things each have a verdict: the interface, formal and informal; the knowledge the module hides; the seam placement; and the brake.

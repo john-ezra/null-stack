@@ -1,4 +1,4 @@
-Collaborator control for `test-quality`: how real each collaborator must be, what a double may do, and when an interaction may be asserted. Every dependency the behavior crosses gets a rung and every double one of the two allowed jobs. Examples are invented.
+Collaborator control for `test-quality`: how real each collaborator must be, what a double may do, and when an interaction may be asserted. Examples are invented.
 
 ## The ladder
 
