@@ -8,7 +8,7 @@ Run a failure down to a stated cause, with the evidence that selected it, before
 
 ## Mode
 
-The request decides. Asked to explain or diagnose a failure, the work is **diagnosis-only**: stop at the cause and a recommended repair, make any test or code change the diagnosis needs in a worktree or a scratch directory, and take all of it out before reporting. Asked to fix it, the work is a **repair**: continue through the repair. Neither mode grants authority to commit.
+The request decides. Asked to explain or diagnose a failure, the work is **diagnosis-only**: stop at the cause and a recommended repair, make any test or code change the diagnosis needs in the task's worktree or a scratch directory, and take all of it out before reporting. Asked to fix it, the work is a **repair**: continue through the repair. Neither mode grants authority to commit.
 
 ## Reproduce first
 
@@ -41,7 +41,7 @@ The cause is found when one prediction has held and its competitors have failed 
 
 ## Repair
 
-- A repair that would be expensive to undo once built, such as one that changes stored data, an interface other work relies on, or a dependency, goes to the user first, with the cause and the probe that showed it.
+- A repair that crosses a one-way door goes to the user first, with the cause and the probe that showed it.
 - A repair respects the decisions that the area's requirements and code comments record.
 - A change that turns the loop green without a probe that showed why is a workaround. Go back to probing.
 - Build the regression test from the reduced case, at the narrowest place that still recreates the callers and sequence the failure needs; `software-design` covers finding that seam. Run it against the unrepaired code and keep the red output, then apply the repair and keep the green. Whether the test stays in the suite is `test-quality`'s bar for kept tests. Below that bar the red-then-green output is the evidence and the test comes out. When no such place exists, write no test and report what in the structure prevents one.
