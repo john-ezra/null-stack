@@ -10,17 +10,19 @@ Stay within the original assignment and its permissions, including permission to
 
 ## Members
 
-Use the members and efforts the user names, then those the project guidance names. With none named, seat one strong model from each of three providers, or of two if the host reaches only two. Choose only providers the project's data rules allow, set high reasoning effort where the host offers it, and tell the user which models you chose before round 1.
+Use the members and efforts the user names, then those the project guidance names. With none named, seat one strong model from each of three providers the project's data rules allow, or of two if the host reaches only two of them. Set high reasoning effort where the host offers it, and tell the user which models you chose before round 1. When you start a council yourself with no members named, ask before round 1, because it sends the work to providers nobody approved and spends on each. If you cannot ask, skip the council and disclose the gap.
 
-Before round 1, confirm the host can run each member as an independent delegate on its chosen model. A council needs at least two models from different providers, unless the user chose members from a single provider; then label the result "single-provider council" in the report and the Verification line. If the host cannot meet this, or a member is unavailable, report the blocker for a requested council and stop. For an optional council, continue the original task within your authority and disclose the gap. Never substitute a member or claim convergence with a missing vote.
+However its members are chosen, a council seats at least two different models. Members from a single provider are allowed when the user or project guidance named them. Label any council whose members all come from one provider "single-provider council" in the report and the Verification line, since it is not a cross-provider check.
+
+Before round 1, confirm the host can run each member as an independent delegate on its chosen model. If no members were named and the host can reach only one allowed provider, name the models that provider offers, say that the result would not be a cross-provider check, and seat two or more of them only if the user agrees. If the host cannot seat two different models, the user does not agree, or a member is unavailable, report the blocker for a requested council and stop. For an optional council, continue the original task within your authority and disclose the gap. Never substitute a member or claim convergence with a missing vote.
 
 Convergence is unanimous, never a majority: one member's objection stands however many others disagree, so a provider with two seats outweighs no one.
 
-Every member in every round is a fresh delegate that starts with none of this conversation, so it has no memory of earlier rounds and the brief carries everything. Use the host's read-only mode for delegates if it has one. Members read the checkout as it stands, uncommitted work included, and change nothing in it. If the host cannot give delegates this checkout, put the artifact, the uncommitted changes, and the code it touches in the brief, and say in the report that members did not see the checkout. For a local checkout, note `git status --short`, a hash of `git diff HEAD`, and a hash of each untracked file in scope before each round, and compare them after; if anything changed, show the user what changed and ask before going on, and never discard it yourself.
+Every member in every round is a fresh delegate that starts with none of this conversation, so it has no memory of earlier rounds and the brief carries everything. Use the host's read-only mode for delegates if it has one. If it has none, say in the report what held members to read-only: their brief, and for a local checkout the comparison below, which cannot see changes outside it. Members read the checkout as it stands, uncommitted work included, and change nothing in it. If the host cannot give delegates this checkout, put the artifact, the requirement, the uncommitted changes, and the code the artifact touches in the brief, and say in the report that members did not see the checkout. For a local checkout, note `git status --short`, a hash of `git diff HEAD`, and a hash of each untracked file in scope before each round, and compare them after; if anything changed, show the user what changed and ask before going on, and never discard it yourself.
 
 Record the model that ran as the host reports it, never as the member describes itself. If the host does not report it, write "<model> requested, not confirmed by the host" wherever you name that member. If the host reports a different model from the one requested, discard the reply and treat the member as unavailable.
 
-Start all members of a round together, and revise nothing until every one has replied. A timeout, an error, or an empty reply is not a verdict: rerun that member once, and if it fails again, treat that member as unavailable.
+Start all members of a round together, or one after another on the same brief where the host runs one delegate at a time, and revise nothing until every one has replied. A timeout, an error, or an empty reply is not a verdict: rerun that member once, and if it fails again, treat that member as unavailable.
 
 ## 1. Prepare
 
@@ -35,7 +37,7 @@ Give every member this brief, filling every field:
 ```
 Read only. Do not run project programs, write files, publish or delegate.
 Repo: <checkout path>, or none Artifact: <path, or the full text below>
-Requirement: <path, or none>
+Requirement: <path, the full text below if members cannot open it, or none>
 Goal: <goal> Audience and ordinary use: <who does what>
 Constraints: <including relevant project and data rules> Out of scope: <scope>
 Judge the shape: is this the right approach to the goal, within the constraints
@@ -66,7 +68,7 @@ Weigh each alternative on its merits, not on how many members raised it. Settle 
 
 Stop if every member's latest verdict is NO OBJECTION and the shape has not changed since. Adopted suggestions that leave the shape unchanged need no new round. Otherwise, start another round while the cap of 3 rounds allows.
 
-Every member gets the round 1 brief, the current artifact, and every point from the last round, without saying which member raised it, each with its disposition (`adopted: <what changed>`, `declined: <reason>`, or `open`). Add to the brief: "Judge the current revision. For each declined or open point, say whether it should still block. Raise anything new the revision introduced."
+Every member gets the round 1 brief, the current artifact, and every point from the last round, without saying which member raised it, each with its disposition (`adopted: <what changed>`, `declined: <reason>`, or `open`). Where members cannot see the checkout, put the current uncommitted changes and touched code in the brief in place of the earlier ones. Add to the brief: "Judge the current revision. For each declined or open point, say whether it should still block. Raise anything new the revision introduced."
 
 ## 5. Report
 
@@ -85,4 +87,6 @@ When authorized to update the PR body, summarize the result in one Verification 
 
 `Council: <N> rounds with <members>, verdict <converged | split | unjudged>`
 
-Adapted from the `council` skill in [t3dotgg/tstack](https://github.com/t3dotgg/tstack), MIT License, Copyright (c) 2026 Theo Browne.
+Append "single-provider council" when it applies.
+
+Adapted from the `council` skill in [t3dotgg/tstack](https://github.com/t3dotgg/tstack), MIT License, Copyright (c) 2026 Theo Browne. Its notice is in [UPSTREAM-LICENSE.md](resources/UPSTREAM-LICENSE.md).

@@ -10,13 +10,13 @@ Stay within the original assignment and its permissions, including permission to
 
 ## Reviewer
 
-Use the reviewer and effort the user names, then those the project guidance names. With none named, choose a strong model from a different provider than the model that wrote the change, or than your own if a person wrote it. Choose only a provider the project's data rules allow, set high reasoning effort where the host offers it, and tell the user which model you chose before round 1.
+Use the reviewer and effort the user names, then those the project guidance names. With none named, choose a strong model from a different provider than the model that wrote the change, or than your own if a person wrote it. Choose only a provider the project's data rules allow, set high reasoning effort where the host offers it, and tell the user which model you chose before round 1. When you start a loop yourself with no reviewer named, ask before round 1, because it sends the change to a provider nobody approved and spends there. If you cannot ask, skip the loop and disclose the gap.
 
-Before round 1, confirm the host can run the reviewer as an independent delegate on that model. If it cannot, or no other provider is reachable and the user has not chosen a same-provider reviewer, the reviewer is unavailable: report the blocker for a requested loop and stop. For an optional loop, continue the original task with appropriate checks and disclose the gap. Never substitute another model or claim an independent review that did not happen.
+However it is chosen, the reviewer is never the model that wrote the change, or your own if a person wrote it: a fresh copy of the same model is a fresh read, not this loop. A different model from the same provider is allowed when the user or project guidance named it. Label any review by a same-provider model "same-provider review" in the report and the Verification line, since it is not a cross-provider check.
 
-A reviewer from the same provider as the model that wrote the change is allowed when the user chose it. Label the result "same-provider review" in the report and the Verification line, since it is not a cross-model check.
+Before round 1, confirm the host can run the reviewer as an independent delegate on that model. If no reviewer was named and the host can reach no other allowed provider, name the other models it offers from an allowed provider, say that a same-provider review is not a cross-provider check, and use one only if the user agrees. If the host cannot run the chosen reviewer, has no other allowed model to offer, or the user does not agree, the reviewer is unavailable: report the blocker for a requested loop and stop. For an optional loop, continue the original task with appropriate checks and disclose the gap. Never substitute another model or claim an independent review that did not happen.
 
-Every round is a fresh delegate that starts with none of this conversation, so it has no memory of earlier rounds: the brief carries the ledger, and the ledger carries everything. Use the host's read-only mode for delegates if it has one. The reviewer reads the checkout as it stands, uncommitted work included, and changes nothing in it. If the host cannot give the delegate this checkout, put the full diff, untracked files included, and the surrounding code in the brief, and say in the report that the reviewer did not see the checkout. For a local checkout, note `git status --short`, a hash of `git diff HEAD`, and a hash of each untracked file in scope before each round, and compare them after; if anything changed, show the user what changed and ask before going on, and never discard it yourself.
+Every round is a fresh delegate that starts with none of this conversation, so it has no memory of earlier rounds: the brief carries the ledger, and the ledger carries everything. Use the host's read-only mode for delegates if it has one. If it has none, say in the report what held the reviewer to read-only: its brief, and for a local checkout the comparison below, which cannot see changes outside it. The reviewer reads the checkout as it stands, uncommitted work included, and changes nothing in it. If the host cannot give the delegate this checkout, put the full diff, untracked files included, and the surrounding code in the brief, and say in the report that the reviewer did not see the checkout. For a local checkout, note `git status --short`, a hash of `git diff HEAD`, and a hash of each untracked file in scope before each round, and compare them after; if anything changed, show the user what changed and ask before going on, and never discard it yourself.
 
 Record the model that ran as the host reports it, never as the reviewer describes itself. If the host does not report it, write "<model> requested, not confirmed by the host" wherever you name that reviewer. If the host reports a different model from the one requested, discard the reply and treat the reviewer as unavailable.
 
@@ -49,7 +49,7 @@ For implementation work, address known issues in scope and run relevant checks b
 
 ## 2. Round 1
 
-Use this brief, adapting the checkout fields for a hosted diff. If the project has no test policy, give the reviewer this one under Requirements: each new test guards a promise no other test covers, against a mistake someone could plausibly make.
+Use this brief, adapting the checkout fields for a hosted diff. If the project has no test policy, give the reviewer this one under Requirements: keep a new test only when the mistake it catches would be met in ordinary use and would be quiet or costly if shipped.
 
 ```
 Read only. Do not run project programs, write files, publish or delegate.
@@ -77,7 +77,7 @@ Start the reviewer with it.
 Judge each finding against the actual requirement and any threshold the user has set for fixes. A rare, recoverable edge case is a nit. Apply the project's privacy rules and consider irreversible harm even when unlikely.
 
 - Reproduce a reported failure with a focused check or scenario before fixing it. Mark an unconfirmed failure as untested and explain what remains uncertain. A directly observable rule violation, including a new test that fails the test policy, needs no runtime reproduction.
-- Fix the smallest demonstrated case and rerun the check. Widen the fix only when the same fault occurs elsewhere. Keep a regression test only if it meets that test policy and `test-quality`.
+- Fix the smallest demonstrated case and rerun the check. Widen the fix only when the same fault occurs elsewhere. Keep a regression test only if it meets that test policy and [test-quality](../test-quality/SKILL.md).
 - Give evidence for disagreements. Record declined nits in one line and leave them closed. They create no follow-up work.
 
 Update the ledger. Re-run the checks and `git diff --shortstat <base>`. If review grew the diff, cut first. Do not agree just to end the loop.
@@ -88,7 +88,7 @@ Done when every finding has an outcome with its reason or evidence, and the chec
 
 With budget remaining, start another round only for an open blocker or should, or to check a behavior fix. Leave settled findings and unchanged code closed.
 
-The new reviewer gets the round 1 brief with `Checks:` updated to the latest results, the ledger (`fixed:` / `disagree:` / `declined:` with evidence), the same base diff command, and the files and lines you changed since the last round. Add to the brief: "Review open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`."
+The new reviewer gets the round 1 brief with `Checks:` updated to the latest results, the ledger (`fixed:` / `disagree:` / `declined:` with evidence), the same base diff command, and the files and lines you changed since the last round. Where the reviewer cannot see the checkout, put the current diff and changed code in the brief in place of the earlier ones. Add to the brief: "Review open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`."
 
 ## 5. Stop and ship
 
