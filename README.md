@@ -36,9 +36,9 @@ skills/
       <supporting-file>.md
 ```
 
-Keep required cross-package dependencies beside one another under `skills/`; packages without support need no `resources/` directory. Skills may also require task tools such as Git, a runnable project, or the Linear CLI, and some procedures require independent delegates. Report a missing capability rather than silently skipping a step or claiming completion. A missing capability is not permission to install it.
+Keep required cross-package dependencies beside one another under `skills/`; packages without support need no `resources/` directory. Skills may also require task tools such as Git or a runnable project, and some procedures use independent delegates. Report a missing capability rather than silently skipping a step or claiming completion. A missing capability is not permission to install it.
 
-Each skill states its invocation policy in metadata and body prose. Listed skills may be selected when their stated conditions apply; being listed does not guarantee selection. Manual skills and generated workflows require an explicit user invocation through an entrypoint the harness supports. Some hosts require a native user command rather than an ordinary request to the agent. The harness supplies that command; Null Stack does not maintain a separate command definition. Reading source or support does not authorize execution.
+Each skill states its invocation policy in metadata, and manual skills repeat it in their body. Listed skills may be selected when their stated conditions apply; being listed does not guarantee selection. Manual skills and generated workflows require an explicit user invocation through an entrypoint the harness supports. Some hosts require a native user command rather than an ordinary request to the agent. The harness supplies that command; Null Stack does not maintain a separate command definition. Reading source or support does not authorize execution.
 
 The library's layout and prose do not establish runtime compatibility by themselves. Verify required reads, invocation behavior, and delegation in the harness and model version you use.
 
@@ -46,9 +46,9 @@ The library's layout and prose do not establish runtime compatibility by themsel
 
 Share the skill with all its required dependencies, including those reached through other packages.
 
-1. Start with the skill's `SKILL.md` and follow its supporting-file pointers. Read every supported branch, including conditional ones, and identify instructions that require another skill or resource. Check references by name as well as links. A required read or handoff counts even if your first task will not trigger it; an optional adjacent suggestion, such as `test-quality`'s `shakedown` suggestion on request, does not.
+1. Start with the skill's `SKILL.md` and follow its supporting-file pointers. Read every supported branch, including conditional ones, and identify instructions that require another skill or resource. Check references by name as well as links. A required read or handoff counts even if your first task will not trigger it; an optional adjacent suggestion, such as `diagnose` naming `diagnose-crash` when the host has it, does not.
 2. Add the complete owning package for each required destination, then inspect that package's instructions and support in the same way. Repeat until every required destination belongs to an included package and no unread required references remain. Visit each package once so references back to an included package do not loop.
-3. Copy those package directories with all their supporting files and a copy of [license](license). Preserve package names and internal paths. Keep shared rules in their owning package, as [Shared material](skills/agent-prose/resources/SKILL-AUTHORING.md#shared-material) explains; do not paste a dependency's rules into the skill that uses them.
+3. Copy those package directories with all their supporting files and a copy of [license](license). Preserve package names and internal paths. Keep shared rules in their owning package; do not paste a dependency's rules into the skill that uses them.
 4. Make the copied packages discoverable through the destination host using its current documentation, then check every required read against the copied distribution with the original checkout and unrelated installed skills unavailable. Check both skill entry points and supporting-resource paths. Reading support does not invoke its owning skill, and installing the packages does not adopt a workflow.
 
 For example, [software-design/resources/DEEPENING.md](skills/software-design/resources/DEEPENING.md) sends test-retirement decisions to the deletion gate in [test-quality/SKILL.md](skills/test-quality/SKILL.md#deletion-gate). Include the complete `software-design/` and `test-quality/` packages, including `test-quality/resources/ASSERTIONS.md` and `test-quality/resources/DOUBLES.md`. Keep the gate in `test-quality`; this README and the copied `software-design` package should only point to it. This is one required dependency path, not the end of the discovery procedure: follow the remaining required references before declaring the distribution complete.
@@ -81,7 +81,7 @@ Check adopted or adapted guidance outside the toolkit checkout. Every retained l
 
 Each package keeps its entrypoint at `skills/<name>/SKILL.md`. Supporting documents live under `skills/<name>/resources/`; packages without support need no empty directory. Links between packages use relative filesystem paths, so shared support does not require a host-specific resource resolver.
 
-For reusable guidance on descriptions, invocation choices, skill boundaries, and shared support, read [skill authoring](skills/agent-prose/resources/SKILL-AUTHORING.md). Use the target format and harness documentation for metadata and loading behavior.
+Use the target format and harness documentation for metadata and loading behavior.
 
 ## License
 
