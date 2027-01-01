@@ -42,7 +42,7 @@ Only judgments reach the user. A fact the environment can answer (the filesystem
 
 Keep the record in the conversation unless the request asks for a document, and offer one in a line when the tree outgrows what a conversation can hold. Name each decision, default, or parked branch once, in the reply after it lands. When a document holds the record, write each one into it as it lands, not at the end.
 
-A decision that creates or changes a requirement belongs in the home project policy names for it. Name that home with the decision, and write it there only when editing that file is in scope; otherwise propose the update in chat. A choice about lasting system design is captured with the other decisions; once the change is built, `software-design` says where its reasons go.
+A decision that creates or changes a requirement belongs in the home project policy names for it. Name that home with the decision, and write it there only when editing that file is in scope; otherwise propose the update in chat. A choice about lasting system design is captured with the other decisions and gets no separate record; once the change is built, `software-design` says where its reasons go.
 
 ## Done
 
