@@ -4,19 +4,11 @@ description: Write pull request titles and bodies, or close out merged work. Use
 disable-model-invocation: false
 ---
 
-Use this skill when opening or titling a pull request, writing its body, or recording delivery and closing linked work after merge. Once merged, the PR's title and body are the permanent record of what changed and why. Write both so a reader who has never seen the conversation needs nothing else.
-
-For post-merge close-out, use [After merge](#after-merge) instead of drafting a new PR.
+Once merged, a pull request's title and body are the permanent record of what changed and why. Write both so a reader who has never seen the conversation needs nothing else.
 
 ## Ground
 
-Nothing is drafted from memory of the work. Before the title:
-
-1. **The change.** `git diff <base>...HEAD` and `git log --oneline <base>..HEAD`, where `<base>` is the branch the PR targets. Read the whole diff, not the last edit; the body describes everything the reviewer will see.
-2. **The requirement.** Read the governing requirements under project policy, following the issue, spec, plan, or intent the work delivers against. Locate them through issue keys and `Fixes #N` lines in the commits, a source path the user named, or the plan the branch followed. Read the relevant sources in full (`linear-cli` for Linear mechanics). Use the requirements for the work's agreed scope to form the Verification lines, and its planned route to measure divergence in Decisions. With no requirement source, say so in Decisions rather than inventing one.
-3. **The evidence.** The verification commands and their observed output, from this session or run now. A result nobody observed does not go in the body.
-
-Done when the diff, the commit list, the requirement or its absence, and the observed verification output are all in hand.
+Draft nothing from memory of the work. Read the whole diff against the branch the pull request targets, `git diff <base>...HEAD`, since the body describes everything the reviewer will see. Read the requirement the work delivers against: the issue, spec, or intent found through the pull request's `Issue:` line and linked issues, the issue it was picked up from, the keys in its commits, or a path the user named. Read it with its approved amendments, and follow it to the governing source where project policy names one. With no such source, work from the request and the diff, and invent none. Cite only verification output someone observed, in this session or run now.
 
 ## Title
 
@@ -24,33 +16,48 @@ Bare imperative. No type prefixes (`feat:`, `fix:`), no identifiers, no trailing
 
 > if you apply this PR it will …
 
-"Add rate limiting to the login endpoint" passes. "Login fixes", "feat: rate limiting", and "Rate limiting" fail.
+"Add rate limiting to the login endpoint" passes. "Login fixes", "feat: rate limiting", and "Rate limiting" fail. A PR that carries several small changes names each when there are two, as in "Fix the README's test command and the price rounding", and what they share when there are more.
 
 ## Body
 
-Use this template for every PR body, replacing the angle-bracket guidance:
+Size the body to the change. It carries what the diff cannot show: why the change was needed, what a reviewer would question, and what was observed when it was checked. It never retells the diff or the path taken to the fix.
+
+A small change, about fifty changed lines or fewer with no decision to explain, gets What & why in one or two sentences and Verification in one line, with each check cited once by its command and result. When the work delivers against an issue, the `Issue:` line from the template below leads the body:
 
 ```markdown
-Issue: <the issue this work delivers against, as a plain identifier such as `WEB-12`; no closing keyword, so no tracker automation fires. Omit the line when there is no issue.>
+## What & why
+
+Dates before 1970 exported as blank. `to_iso` now accepts negative timestamps.
+
+## Verification
+
+`bun test export`: 14 pass, 0 fail. The new pre-1970 case failed before the fix.
+```
+
+Add Decisions to a small change only for what a reviewer must know and cannot see in the diff, such as a related defect left alone, one line each.
+
+For any other change, use this template, replacing the angle-bracket guidance:
+
+```markdown
+Issue: <each issue this work delivers against, as a plain identifier such as `WEB-12`; no closing keyword, so no tracker automation fires. Omit the line when there is no issue.>
 
 ## What & why
 
-<2 to 4 sentences: what changed and why it was needed.>
+<1 to 4 sentences: what changed and why it was needed. For several small changes in one PR, one line each.>
 
 ## Decisions
 
-<Anything a reviewer would question: the approach chosen over alternatives, tradeoffs accepted, divergence from the plan. Link design decision records where the project keeps them. "None" is a legitimate entry.>
+<Anything a reviewer would question: the approach chosen over alternatives and the tradeoffs accepted. Name only alternatives that were actually weighed; do not invent a comparison. When a review of the change left notes that were not acted on, list them here, one line each, so they stay with the change. Leave the section out when it would hold nothing.>
 
 ## Verification
 
 <What was actually run and what was observed: commands, output, the screenshot compared. Evidence, not assertion: "tests pass" fails this section; "`bun test auth`, 14 pass, 0 fail" passes. Where the work has a spec, one line per acceptance criterion: the check and what it showed.>
 ```
 
-Done when: the grounding step has run, the title passes the apply-test with no prefix, the body follows the template above with every section filled and the issue line present whenever an issue exists, and Verification cites observed output, one line per acceptance criterion where a spec exists.
-
 ## After merge
 
-1. Confirm the PR's repository, target branch, merged status, and merge commit on its host. Read any linked requirement, including approved amendments, or establish that none exists; read the shipped diff and verification evidence in either case. An open, approved, or closed-unmerged PR is not delivered work. Do not merge it as part of close-out. Done when actual merge evidence and the requirement or its confirmed absence are identified.
-2. Prepare a close-out note identifying the PR and merge commit. If delivery diverged from the effective spec, say how; keep change-specific rationale in the PR and link lasting design records rather than copying them. Report any unmet criterion. Merge alone cannot turn unmet scope into completion; use `spec` when a scope decision is needed. Done when the note distinguishes shipped work from any unfinished obligation.
-3. Resolve the requested destination and completion policy. A linked issue is not permission to write to its tracker. With permission, publish the note to that issue, then apply only the completion transition authorized by project policy or the request when its conditions are met. Use `linear-cli` for Linear comments and explicit state updates. Without a tracker or write permission, return the note in chat; do not create records to close out a standalone PR. Effort completion and archival remain separate project decisions.
-4. Confirm each authorized write at its destination. If the comment succeeds but the state update fails, report that partial result and the remaining transition; do not claim closure. Done when the user has the merge evidence, the close-out note or its published location, and the actual completion state.
+- Confirm on the host that the pull request merged into its intended target, and note the merge commit. An open, approved, or closed-unmerged pull request is not delivered work, and close-out never merges one.
+- Read the requirement as [Ground](#ground) finds it, or establish that none exists, and read the shipped diff and the verification evidence either way.
+- Write a close-out note naming the pull request and merge commit, how delivery diverged from that requirement if it did, and any criterion left unmet. A merge does not turn unmet scope into completion; that is a scope decision for the user.
+- Post the note where the project's tracker policy or the request allows, since a linked issue alone is not permission, then apply only the completion transition they authorize, after any prerequisite project policy sets for it. Without a tracker or permission to write to it, return the note in chat, and create no record just to close one out.
+- Read each write back. If the comment landed and the state change did not, report that and do not claim closure.

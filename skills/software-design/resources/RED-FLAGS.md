@@ -2,7 +2,7 @@
 
 A red flag is a prompt to redesign, not a complaint: when one fires, sketch an alternate design that eliminates it, try more than one, before writing the finding. Judge every candidate fix by total complexity; a fix that grows the interface more than it shrinks the problem is worse than the flag.
 
-Each named flag entry gives what it is, how to check it, and the fix move. The exhaustive sweep covers the named flags from **Shallow Module** through **Nonobvious Code**. The final supplemental checks apply where relevant but are not additional catalog flags.
+The supplemental checks at the end apply where relevant.
 
 ## Shallow Module
 An interface complicated relative to the functionality it provides: the cost of learning it cancels the benefit of not reading inside. Small modules tend to be shallow; so are getter/setter pairs and one-line wrappers.
@@ -70,7 +70,7 @@ Check: write the complete interface comment before the implementation. Count the
 Fix: redesign until a short comment covers it completely, the design expressible in the fewest words is usually the best one. A variable that needs a long comment is usually holding two things; re-cut the decomposition.
 
 ## Nonobvious Code
-Meaning or behavior can't be understood on a quick read. The reader is the judge: if a reviewer says it's not obvious, it isn't.
+Meaning or behavior can't be understood on a quick read. The reader is the judge: if a person reading it gets lost, it isn't obvious. A review agent's claim must name the line and the wrong conclusion a reader would draw from it.
 Check the usual causes: event handlers with no note on when they fire; generic containers (`Pair`, tuples) where a named type belongs; declared type differing from allocated type; behavior that violates conventions, undocumented at the interface and at the surprising site; a method's major blocks run together with no blank line between them and no leading comment saying what each does; parameter docs run together so a reader cannot tell where one ends.
 Fix, in order: reduce the information the reader needs (better abstraction, fewer special cases); lean on conventions they already know; supply what remains through names and comments.
 
@@ -83,4 +83,4 @@ Fix, in order: reduce the information the reader needs (better abstraction, fewe
 - **External representation leakage.** A module interface exposes wire, database, configuration, or framework types that callers should not know. Parse or adapt at the seam and keep the representation inside its owner.
 - **Unowned shared mutation.** Several actors write one file, branch, key, or object without a real singleton invariant. Separate their write targets and aggregate at the read seam; when sharing is real, enforce one writer or structural synchronization.
 - **Nonconvergent mutation.** A command or lifecycle operation changes outcome when repeated or resumed after a partial failure. Redesign around desired-state reconciliation and test reruns plus crash points.
-- **Unpinned refactor.** A structural diff claims behavior preservation without a stable observable contract or equivalence baseline. Establish the smallest valid pin before moving the structure, per [DESIGN.md](DESIGN.md), "Pin behavior before structural movement"; the pin stays in the permanent suite only when it defends an observable contract, otherwise it is disposable.
+- **Unpinned refactor.** A structural diff claims behavior preservation without a stable observable contract or equivalence baseline. Establish the smallest valid pin before moving the structure, per [DESIGN.md](DESIGN.md), "Pin behavior before structural movement"; the pin stays in the permanent suite only when it passes `test-quality`'s bar for kept tests, otherwise it is disposable.

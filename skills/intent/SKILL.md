@@ -1,14 +1,14 @@
 ---
 name: intent
-description: Write an intent document. Use when the user wants an idea, want, or problem captured as an intent, asks for an INTENT.md, or needs an existing intent updated.
-disable-model-invocation: false
+description: Write an intent, the record of what is wanted, why, and under which constraints.
+disable-model-invocation: true
 ---
 
-Use this skill when the user wants an idea, want, or problem captured as an intent, asks for an INTENT.md, or needs an existing intent updated. Write what is wanted, why, and under which constraints, in the originator's own words. Use what the conversation has already produced. Add nothing of your own: no solutions, no design, no restructuring of the want. Where the conversation has not settled something, say so under Open questions rather than filling the gap.
+Run only when the user invokes it. Write in the originator's own words, from what the conversation has already produced. Add nothing of your own: no solutions, no design, no restructuring of the want. Where the conversation has not settled something, say so under Open questions rather than filling the gap.
 
-Goal is the one section that cannot be open: without a stated want there is nothing to write, so ask for it before drafting. Every other section may be open at creation. Write what the conversation holds and stop; a thin intent is a valid intent, and its open questions are filled later, not by interview here.
+Goal is the one section that cannot be open: without a stated want there is nothing to write, so ask for it before drafting. Every other section may be open at creation. A thin intent is a valid intent, and its open questions are filled later, not by interview here.
 
-When project policy assigns requirement authority to maintained guidance, read it and link the relevant sections from the intent. The intent describes the effort; follow that policy for recording newly approved requirements and reconciling conflicts with their maintained sources.
+Where the project's policy makes maintained guidance the owner of requirements, link the relevant sections from the intent.
 
 Template, verbatim:
 
@@ -33,8 +33,8 @@ Template, verbatim:
 
 Include every section; make a genuinely empty one say so rather than vanish.
 
-Present the draft for correction. Done when the originator has approved it and it reads as their want. Approval does not grant file or tracker-write permission. Use the destination authorized by the request or adopted project policy; otherwise return the approved draft in chat. An intent needs no workflow or tracker.
+Present the draft for correction until it reads as the originator's want. Once approved, write it to the destination the request or project policy names, or return it in chat when none is named. Writing to a tracker needs the project's tracker permission or the user's request, which approval of the draft does not give.
 
 ## Revision
 
-Answering an open question is routine: move it from Open questions to the section it settles, the moment it is answered. Changing the approved want itself (Goal, Stop criteria, a constraint) is rare and needs a serious cause: new facts, a collapsed assumption. Implementation drift is not one; the approved want holds and the work bends. Get the originator's approval for the changed want, using an already explicit decision when available. With write permission, update the affected sections in place and follow the project's requirement-ownership policy; otherwise present the revision in chat. Approval of the revision does not authorize downstream spec changes or publication.
+Answering an open question is routine: move it from Open questions to the section it settles, the moment it is answered. Changing the approved want itself, the Goal, the Stop criteria, or a constraint, is rare and needs a serious cause: new facts, a collapsed assumption. Implementation drift is not one; the approved want holds and the work bends. A changed want needs the originator's approval. Deliver a revision as the draft was delivered, in place in its file or in chat; a change to a maintained requirement follows project policy, and approval of the revision authorizes no tracker write and does not change the specs cut from it.

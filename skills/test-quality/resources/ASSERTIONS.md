@@ -1,4 +1,4 @@
-Assertion shapes for `test-quality`. Every assertion in scope gets a verdict against every entry in both lists. Examples are invented.
+Assertion shapes for `test-quality`. Examples are invented.
 
 ## Required patterns
 
