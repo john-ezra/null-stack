@@ -1,6 +1,6 @@
 # Characters
 
-A typewriter had about ninety characters and made each stand in for several. A font has the real ones. Putting them in is the cheapest improvement in typography. Leaving them out makes the work look careless, and a double hyphen used as a dash is the most obvious case.
+A typewriter had about ninety characters and made each stand in for several. A font has the real ones. Putting them in is the cheapest improvement in typography, and its absence is the surest sign that nobody was looking. A double hyphen where a dash belongs is the plainest giveaway.
 
 Characters are given here by name and code point with no sample glyph, because several of them cannot be told apart in a monospaced editor.
 
@@ -23,7 +23,7 @@ Characters are given here by name and code point with no sample glyph, because s
 | Prime | U+2032 | `&prime;` | Feet, minutes of arc |
 | Double prime | U+2033 | `&Prime;` | Inches, seconds of arc |
 
-- **Do not set the straight quotes, U+0022 and U+0027, in typeset text.** Replace each one with the mark the writer meant.
+- **The straight quotes, U+0022 and U+0027, have no typographic function.** In typeset text each one is replaced by the mark the writer meant.
 - **The apostrophe is the right single quotation mark, wherever it falls.** Automatic converters get it wrong at the start of a word and produce a left mark, so check words and numbers that begin with an apostrophe, such as a shortened year.
 - **Measurements take primes,** which are neither straight quotes nor curly ones.
 - **Follow the convention of the text's language.** American practice puts double marks outside and single inside, and British practice the reverse. French and Italian use guillemets pointing out (U+00AB and U+00BB), and German uses low-high marks (U+201E and U+201C) or guillemets pointing in. Declare the language (`lang`) and the `q` element picks the marks.
@@ -40,7 +40,7 @@ Characters are given here by name and code point with no sample glyph, because s
 | Minus sign | U+2212 | `&minus;` | Subtraction and negative numbers |
 
 - **Ranges.** Between figures the en dash is set close, with no spaces, and stands for the word "to", as in a span of days, pages, or times. The hyphen is too short for this.
-- **Phrases.** To set off a phrase, prefer an en dash with a word space on each side. In good text typefaces a close-set em dash looks too long. Which dash a text uses, and whether it uses phrase dashes at all, is the writer's or the house's choice. The typesetter's part is that the dash be a real one. Replace a double hyphen, or a spaced hyphen doing a dash's work, with the dash the house style names, and with a spaced en dash where there is no house style. Leave the writer's own dashes as they are.
+- **Phrases.** A phrase is best set off with an en dash and a word space on each side, since the close-set em dash is too long for good text typefaces. Which dash a text uses, and whether it uses phrase dashes at all, is the writer's or the house's choice. The typesetter's part is that the dash be a real one. Replace a double hyphen, or a spaced hyphen doing a dash's work, with the dash the house style names, and with a spaced en dash where there is no house style. Leave the writer's own dashes as they are.
 - **Keep a spaced dash off the start of a line** by putting a no-break space before it.
 - **Negative numbers and subtraction take the minus sign.** The hyphen is the shortest of the dashes and too slight to read as a sign.
 - **The hyphens in words are the writer's.** Whether a compound takes one is a matter of meaning and house style, so leave them as given.
@@ -70,7 +70,7 @@ Characters are given here by name and code point with no sample glyph, because s
 | Middle dot | U+00B7 | `&middot;` | Separating items set in a line |
 | Bullet | U+2022 | `&bull;` | Flagging items in a list |
 
-- **Check how the ellipsis looks in the typeface you are using.** Use the font's ellipsis character where it looks right. Where it is too tight or too wide, set three periods with thin no-break spaces between them. Style manuals ask for wider gaps between the dots, which leave too much white in most text. Where the writer ended a sentence with an ellipsis and a period, four dots in all, keep the period and close the space before the ellipsis. Otherwise it takes a word space before and after.
+- **The ellipsis should fit the typeface.** Use the font's ellipsis character where it looks right. Where it is too tight or too wide, set three periods with thin no-break spaces between them. The widely spaced ellipsis that style manuals prescribe is too wide in most contexts. Where the writer ended a sentence with an ellipsis and a period, four dots in all, keep the period and close the space before the ellipsis. Otherwise it takes a word space before and after.
 - **List markers are bullets or midpoints,** hung in the margin. A hyphen or an asterisk used as a bullet is a typewriter habit.
 
 ## Spaces
@@ -91,8 +91,8 @@ Characters are given here by name and code point with no sample glyph, because s
 ## Symbols and letters
 
 - **The copyright sign (U+00A9) sits on the baseline** and is not a superscript. The registered sign (U+00AE) and the trademark sign (U+2122) are superscripts. None of them is a letter in parentheses.
-- **Compare the family's ampersands before setting one in a heading or title,** and pick the most handsome. It is often the italic one.
-- **Keep parentheses and brackets upright,** including around italic text. They have no italic form of their own.
+- **In headings and titles use the best ampersand the family has,** which is often the italic one.
+- **Parentheses and brackets stay upright,** including around italic text. They are not letters and have no italic.
 - **Names and borrowed words keep their own letters.** Before setting, check that the font has every accented letter the text needs, since one that it lacks will be drawn from a different font and show.
 
 ## Keyboard characters with no place in text
