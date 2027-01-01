@@ -9,8 +9,8 @@ A reference layout for a private project workspace with the code in a separate G
 <project>-workspace/
   .gitignore
   .gitmodules
-  CLAUDE.md
-  AGENTS.md                    # symlink to CLAUDE.md
+  AGENTS.md
+  CLAUDE.md                    # imports AGENTS.md for Claude Code
   agent-docs/
     PROJECT-OUTLINE.md
     DEVELOPMENT.md
@@ -32,7 +32,8 @@ Source links below open the templates in this directory. Destination paths are r
 
 | Template | Destination | Responsibility |
 | --- | --- | --- |
-| [CLAUDE.md](CLAUDE.md) | `CLAUDE.md`, with `AGENTS.md` beside it as a symlink | Short project overview, commands, structure, decision rules, conventions, ambient rules, and pointers telling an agent when to read each guide |
+| [AGENTS.md](AGENTS.md) | `AGENTS.md` | Short project overview, commands, structure, decision rules, conventions, ambient rules, and pointers telling an agent when to read each guide |
+| [CLAUDE.md](CLAUDE.md) | `CLAUDE.md` beside `AGENTS.md` | Imports the project instructions into Claude Code with a single line, `@AGENTS.md` |
 | [PROJECT-OUTLINE.md](PROJECT-OUTLINE.md) | `agent-docs/PROJECT-OUTLINE.md` | The project's purpose, audience, capabilities, requirements, architecture and tech stack, and what is out of scope, separate from individual tasks |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | `agent-docs/DEVELOPMENT.md` | Requirement ownership, what is worth fixing, verification, review, and the chosen lifecycle or an explicit choice of none |
 | [GIT.md](GIT.md) | `agent-docs/GIT.md` | Repository ownership, publication permission, branches, commits, reviews, merges, and worktrees |
@@ -47,15 +48,17 @@ Reusable skills supply task procedures, and the guides do not copy them. Adoptin
 
 The layout does not select a tracker, lifecycle, branch scheme, or merge method. Fill those choices in their owning guides. Existing examples show possible answers; they do not become project rules until you adopt them.
 
-- **Without Linear.** Omit `agent-docs/LINEAR.md`. Remove its row and tracker rule from `CLAUDE.md`, and remove or replace Linear references in the development policy and any other retained document. If you use another tracker, give its bindings and permissions a project-owned home and update the pointers to match. Do not invent a tracker account to fill a template.
+- **Without Linear.** Omit `agent-docs/LINEAR.md`. Remove its row and tracker rule from `AGENTS.md`, and remove or replace Linear references in the development policy and any other retained document. If you use another tracker, give its bindings and permissions a project-owned home and update the pointers to match. Do not invent a tracker account to fill a template.
 - **Without a lifecycle.** Replace the Lifecycle section of the development policy with its [no-lifecycle block](DEVELOPMENT.md#option-no-lifecycle). The rest of that policy still applies: where requirements live, what is worth fixing, verification, and review do not depend on a lifecycle.
 
 ## Assemble the workspace
 
-1. Choose the repository arrangement and document ownership before copying files. For an existing project, reconcile its guidance rather than overwriting it with these templates.
+1. Choose the repository arrangement and document ownership. For an existing project, [merge its instructions and check for symlinks](AGENTS.md#how-to-use-this-template) before copying files.
 2. If using the two-repository layout, create the private workspace repository and add the existing code repository as its submodule. Git creates or updates `.gitmodules` and records the submodule pointer; neither comes from a Markdown template. Record both repositories and their publication order in `agent-docs/GIT.md`.
-3. Create the directories and copy the selected templates to the destinations in the document map. Create the `AGENTS.md` symlink as [CLAUDE.md](CLAUDE.md#how-to-use-this-template) describes. Create `.gitignore` yourself, preserving existing entries. For the illustrated worktree location, add `/.worktrees/`; create worktrees there only when needed under the project's Git conventions. Keep a copy of the toolkit's [license](../license) with adopted material without replacing either repository's own license.
+3. Create the directories and copy the selected files to the destinations in the document map. Preserve existing entries in `.gitignore` or create it if missing. For the illustrated worktree location, add `/.worktrees/` and create worktrees there only when needed under the project's Git conventions. Keep a copy of the toolkit's [license](../license) with adopted material without replacing either repository's own license.
 4. Follow each template's authoring instructions. Replace annotations with confirmed project facts, remove unused examples and editing notes, and retain useful project rules and document formats. Template links resolve from their destination paths, not from this directory. The research guide already contains generic rules; adapt them only where the project differs and remove its authoring note.
-5. Check the assembled workspace outside the toolkit checkout. Every retained local link and anchor must resolve. Check that omitted tools have no remaining references and that ordinary project guidance requires no access to the toolkit checkout. Start agent sessions at the workspace root so they load its `CLAUDE.md`.
+5. Check the assembled workspace outside the toolkit checkout. Every retained local link and anchor must resolve. Check that omitted tools have no remaining references and that ordinary project guidance requires no access to the toolkit checkout.
+
+Start agent sessions at the workspace root. From a subdirectory, Claude Code asks for permission to import the workspace's `AGENTS.md` from outside its working directory. Without prior approval, noninteractive sessions skip that import silently.
 
 The adopted files belong to the consuming project. Updating Null Stack does not overwrite its choices.

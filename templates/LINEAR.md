@@ -2,7 +2,7 @@
 ---
 This file identifies the project's Linear workspace and team and records project-specific constraints. Artifact formats belong to their owning skills. For artifact placement and state transitions, read the [development policy](DEVELOPMENT.md); its policies apply only if adopted.
 
-Before accessing project records, resolve the workspace and team from the bindings below. An authenticated account, a default team, or a similarly named project is not evidence of the right destination. If a needed binding is missing or ambiguous, ask the user before accessing that destination. This guide owns tracker-write permission; follow [project write restrictions](../CLAUDE.md#rules).
+Before accessing project records, resolve the workspace and team from the bindings below. An authenticated account, a default team, or a similarly named project is not evidence of the right destination. If a needed binding is missing or ambiguous, ask the user before accessing that destination. This guide owns tracker-write permission; follow [project write restrictions](../AGENTS.md#rules).
 
 *This template becomes `agent-docs/LINEAR.md`; its links resolve from there. Fill this guide with confirmed project facts. Italic text is an editing instruction; fenced blocks labeled "Example:" use invented names and are not configuration. Replace the instructions and remove the examples when filled. Do not put credentials or tokens in this file.*
 

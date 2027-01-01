@@ -1,6 +1,6 @@
 # Git Conventions
 ---
-The hard guardrails live in [CLAUDE.md](../CLAUDE.md#rules). This file owns the project's repository layout, branching, worktree, commit, PR, and merge conventions, including publication permission.
+The hard guardrails live in [AGENTS.md](../AGENTS.md#rules). This file owns the project's repository layout, branching, worktree, commit, PR, and merge conventions, including publication permission.
 
 *This template becomes `agent-docs/GIT.md`; its links resolve from there. Fill each section with this project's conventions. Keep examples only as a guide while editing, then delete them. Remove sections that do not apply.*
 

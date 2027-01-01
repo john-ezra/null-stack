@@ -1,7 +1,7 @@
 # Project Outline
 ---
 
-The technical description of what the project is and what it must do. It states each requirement the same way whether or not it is built, and it changes only when a requirement does. It holds no status, history, roadmap, or map of the code. The short introduction stays in [project guidance](../CLAUDE.md).
+The technical description of what the project is and what it must do. It states each requirement the same way whether or not it is built, and it changes only when a requirement does. It holds no status, history, roadmap, or map of the code. The short introduction stays in [project guidance](../AGENTS.md).
 
 *This template becomes `agent-docs/PROJECT-OUTLINE.md`; its links resolve from there. Fill the sections below with confirmed project facts, and remove the editing instructions and examples when filled. Goals and criteria for a single piece of work belong in its own documents, under the [development policy](DEVELOPMENT.md).*
 
